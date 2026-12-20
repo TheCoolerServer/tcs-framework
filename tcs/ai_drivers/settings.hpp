@@ -5,7 +5,7 @@ selectVehicles[] = {};
 // Array containing vehicle classnames that will have option to spawn AI driver in them
 // Example: VehicleClasses[] = {"Wheeled_APC_F"};
 //VehicleClasses[] = {"vn_b_armor_m41_01_01"};
-VehicleClasses[] = {"gm_ge_army_Leopard1a5","gm_ge_army_bpz2a0"};
+VehicleClasses[] = {};
 // Use settings below to enable the module for all tracked vehicles, boats, etc in the mission
 AllTanks = false;
 AllCars = false;
