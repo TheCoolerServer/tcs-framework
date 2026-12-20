@@ -22,7 +22,8 @@ enableDebugConsole[] = {
 	"76561198064974942", // MexterInfinite
 	"76561197992043612", // Science
 	"76561198052584606", // Zapper
-	"76561198108066775"  // RivalHelicopter
+	"76561198108066775",  // RivalHelicopter
+	"76561198035582264"  // Chamsaw
 };
 
 #include "tcs\DefaultGCSettings.hpp"
