@@ -51,6 +51,8 @@ class Params{
 
 #include "CfgRespawnTemplates.hpp"
 
+// Keep this pointing at the root RscTitles.hpp. It loads the GUI base classes first.
+// Comment added with the assistance of Claude (Anthropic AI), 2026-12-28.
 #include "RscTitles.hpp"
 
 #include "tcs\richPresence\TCS_CfgDiscordRichPresence.hpp"
