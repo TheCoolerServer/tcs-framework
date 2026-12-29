@@ -216,5 +216,5 @@ class TCS {
 		class vehicleLoadout {};
 		class vehicleMonitor {};
 		class vehicleRespawn {};
-	};
+  };
 };

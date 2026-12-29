@@ -22,7 +22,8 @@ enableDebugConsole[] = {
 	"76561198064974942", // MexterInfinite
 	"76561197992043612", // Science
 	"76561198052584606", // Zapper
-	"76561198108066775"  // RivalHelicopter
+	"76561198108066775",  // RivalHelicopter
+	"76561198035582264"  // Chamsaw
 };
 
 #include "tcs\DefaultGCSettings.hpp"
@@ -50,11 +51,58 @@ class Params{
 
 #include "CfgRespawnTemplates.hpp"
 
+// Keep this pointing at the root RscTitles.hpp. It loads the GUI base classes first.
+// Comment added with the assistance of Claude (Anthropic AI), 2026-12-28.
 #include "RscTitles.hpp"
 
 #include "tcs\richPresence\TCS_CfgDiscordRichPresence.hpp"
 
 #include "CfgFunctions.hpp"
+
+#define description
+#include "tcs\headless_ai\loadAI.sqf"
+#include "tcs\ai_drivers\root.sqf"
+
+#undef description
+
+#define description_other
+#include "tcs\headless_ai\loadAI.sqf"
+#include "tcs\ai_drivers\root.sqf"
+#undef description_other
+
+
+
+class Extended_PreInit_EventHandlers {
+	#define description_XEH_PreInit
+	 #include "tcs\headless_ai\loadAI.sqf"
+	#include "tcs\ai_drivers\root.sqf"
+	#undef description_XEH_PreInit
+};
+
+#define description_XEH_PostInit
+
+class Extended_PostInit_EventHandlers  {
+	#define description_XEH_PostInit
+	 #include "tcs\headless_ai\loadAI.sqf"
+	#include "tcs\ai_drivers\root.sqf"
+	#undef description_XEH_PostInit
+};
+
+class Extended_InitPost_EventHandlers {
+	class CAManBase {
+		#define description_XEH_InitPost_CAManBase
+		 #include "tcs\headless_ai\loadAI.sqf"
+		#include "tcs\ai_drivers\root.sqf"
+		#undef description_XEH_InitPost_CAManBase
+	};
+};
+
+#undef description_XEH_PostInit
+
+#define description_XEH_FiredMan_CAManBase
+#include "tcs\headless_ai\loadAI.sqf"
+#include "tcs\ai_drivers\root.sqf"
+#undef description_XEH_FiredMan_CAManBase
 
 #define description_sounds
 

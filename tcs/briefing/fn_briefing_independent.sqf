@@ -22,14 +22,19 @@ player createDiaryRecord ["diary", ["Mission","
 
 //----------------------------------- Situation ----------------------------------
 player createDiaryRecord ["diary", ["Situation","
+<font size='18'><font color='#FFFF00'>SITUATION</font color></font>
 <br/>
 *** Insert general information about the situation here.***<br/>
 <br/>
-<font size='18'>ENEMY FORCES</font>
+<font size='18'><font color='#9400D3'>CIVILIAN CONSIDERATIONS</font color></font>
+<br/>
+*** Insert information about civilians here.***
+<br/>
+<font size='18'><font color='#800000'>ENEMY FORCES</font color></font>
 <br/>
 *** Insert information about enemy forces here.***<br/>
 <br/>
-<font size='18'>FRIENDLY FORCES</font>
+<font size='18'><font color='#008000'>FRIENDLY FORCES</font color></font>
 <br/>
 *** Insert information about friendly forces here.***
 "]];
