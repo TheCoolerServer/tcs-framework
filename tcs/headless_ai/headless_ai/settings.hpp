@@ -7,14 +7,11 @@ of reinforcements or subsequent AOs.
 
 // Array objects
 // eg: ["mainEnemy", "patrol_1", "patrol_2", "patrol_3"]
-arrayObjects[] = {"obj1_spawn1","obj1_spawn2","obj1_spawn3",
-				  "obj2_spawn1","obj2_spawn2",
-				  "obj3_spawn1","obj3_spawn2","obj3_spawn3","obj3_spawn4"
-				  };
+arrayObjects[] = {};
 
 // Initial spawns are spawned upon init, at the start of the mission.
 // eg: ["mainEnemy"]
-initialSpawn[] = {"patrol","patro2", "patro3"};
+initialSpawn[] = {};
 
 // Initial random spawns are randomly selected upon init, at the start of the mission according to their weight value.
 // Array is structured with array object name and random selection weight.
