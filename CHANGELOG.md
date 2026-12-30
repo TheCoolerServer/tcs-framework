@@ -12,6 +12,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 * The variable name of a vehicle using `TCS_fnc_vehicleRespawn` now points to the new vehicle after respawn. (Written with Claude, Claude Opus 5.6)
 
+## 1.9.1 (2026-12-29)
+### Changed
+* Updates ACE Spectator
+	-Refactored code for handling free-cam, third-person cam, and first-person cam
+	
+## 1.9.0 (2026-12-28)
+### Changed
+* Updated BLUFOR, INFOR, and OPFOR compositions
+	-Fixed setting Medic for CLS
+	-Removed Default radio from arsenal loadout
+* Updated briefing templates
+* Updated admin and mod list in description.ext
+* Refactored Ticket Display UI to not show warning in server logs
+
+### Added
+* Headless AI
+  - Re-added HC AI code that was removed
+* AI Driver
+  -  Added the ability to add AI drivers to vehicles. See tcs\ai_drivers\settings.hpp to see how it works in the comments
+
 ## 1.8.0 (2026-03-19)
 ### Changed
 * Updated github action version.

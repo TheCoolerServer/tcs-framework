@@ -68,10 +68,11 @@ TCS_var_civilianTickets = 10;
 TCS_var_individualTickets = 3;
 
 //=================================== Spectator ==================================
-TCS_var_spectator_side = west; //sides to let player spectate, options are west, east, independent, civilian. Multiple can be set, use a comma between sides eg. west,east
+TCS_var_spectator_side = [west]; // Sides players can spectate: west, east, independent, civilian. Must be an array, e.g. [west, east] (Changed with help from Claude Opus 5.6)
 TCS_var_spectatorAllowOtherPlayerSides = false;
 TCS_var_allowVoluntarySpectatorAfter = 5400; // 90 minutes
 TCS_var_spectatorOptionTimeout = 90;
+TCS_var_cameraModesEnabled = [1, 2]; // Camera modes available: 0 - Free, 1 - First Person, 2 - Follow. Must be an array, any mode not listed is disabled (Changed with help from Claude Opus 5.6)
 
 //=============================== Rapid Deployment ===============================
 TCS_var_rapidDeploymentEnabled = false;

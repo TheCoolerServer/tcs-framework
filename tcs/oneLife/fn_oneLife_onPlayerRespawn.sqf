@@ -3,7 +3,7 @@
 		Event handler for the onPlayerRespawn of the TCS_OneLife respawn template.
 */
 
-["Terminate"] call BIS_fnc_EGSpectator;
+[false] call ace_spectator_fnc_setSpectator; // Changed from the vanilla spectator to ACE with help from Claude Opus 5.6
 
 [] spawn TCS_fnc_initPlayerRadios;
 
