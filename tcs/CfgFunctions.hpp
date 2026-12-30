@@ -213,8 +213,10 @@ class TCS {
   class VehicleRespawn {
 		file = "tcs\vehicleRespawn";
 
+		class vehicleLoadAce {}; // Added with Claude (Claude Opus 5.6)
 		class vehicleLoadout {};
 		class vehicleMonitor {};
 		class vehicleRespawn {};
+		class vehicleSaveAce {}; // Added with Claude (Claude Opus 5.6)
   };
 };

@@ -7,6 +7,10 @@
 
 	Description:
 		Vehicle respawn, with init, name and loadout capabilities.
+		Also keeps the ACE fuel cargo, repair vehicle, rearm supply, cargo space and
+		loaded cargo (including spare wheels and tracks) the vehicle started with.
+		The variable name of the vehicle points to the new vehicle after respawn.
+		(ACE and variable name support written with Claude, Claude Opus 5.6)
 
 	Parameters:
 		0 : OBJECT (REQUIRED)
@@ -68,10 +72,14 @@ if _savePaint then {
 	_parts = _customization select 1;
 };
 
+// Filled in by TCS_fnc_vehicleSaveAce once ACE is ready. (Claude Opus 5.6)
+private _aceSettings = createHashMap;
+[_vehicle, _aceSettings] spawn TCS_fnc_vehicleSaveAce;
+
 _vehicleData = [
 	_delay, _init, _loadout, vehicleVarName _vehicle, getPosASL _vehicle, 
 	getDir _vehicle, typeOf _vehicle, _inventory, _savePaint, _paint, _parts, 
-	_deleteWreck, _limitEnabled
+	_deleteWreck, _limitEnabled, _aceSettings
 ];
 
 if (isNil "VRMonitor") then {

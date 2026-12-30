@@ -33,7 +33,8 @@ while {true} do {
 					"_paint",
 					"_parts",
 					"_deleteWreck",
-					"_limitEnabled"
+					"_limitEnabled",
+					"_aceSettings"
 				];
 				
 				_respawnCount = _vehicle getVariable ["VRRespawnCount", 0];
@@ -53,13 +54,18 @@ while {true} do {
 
 				if _loadout then {[_newVehicle, _inventory] call TCS_fnc_vehicleLoadout};
 				if _savePaint then {[_newVehicle, _paint, _parts] call BIS_fnc_initVehicle};
+				[_newVehicle, _aceSettings] call TCS_fnc_vehicleLoadAce; // Added with Claude (Claude Opus 5.6)
 				
 				if _limitEnabled then {
 					_newVehicle setVariable ["VRRespawnCount", _respawnCount + 1, true];
 					_newVehicle setVariable ["VRRespawnLimit", _respawnLimit, true];
 				};
 				
-				[_newVehicle, _name] remoteExec ["setVehicleVarName", 0, _newVehicle];
+				if (_name != "") then {
+					[_newVehicle, _name] remoteExec ["setVehicleVarName", 0, _newVehicle];
+					// setVehicleVarName only sets the name, so point the variable to the new vehicle for everyone. (Claude Opus 5.6)
+					missionNamespace setVariable [_name, _newVehicle, true];
+				};
 				
 				_newVehicle call _init;
 				

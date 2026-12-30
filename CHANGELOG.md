@@ -5,6 +5,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## Unreleased
+### Added
+* Vehicle Respawn
+  - Vehicles using `TCS_fnc_vehicleRespawn` now keep their ACE fuel cargo, repair vehicle, rearm supply, cargo space and loaded cargo (including spare wheels and tracks) on respawn. (Written with Claude, Claude Opus 5.6)
+
+### Fixed
+* The variable name of a vehicle using `TCS_fnc_vehicleRespawn` now points to the new vehicle after respawn. (Written with Claude, Claude Opus 5.6)
 
 ## 1.8.0 (2026-03-19)
 ### Changed
