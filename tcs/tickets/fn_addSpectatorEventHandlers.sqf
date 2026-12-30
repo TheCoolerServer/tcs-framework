@@ -9,7 +9,8 @@
 		None
 */
 
-#define SPECTATOR_DISPLAY_ID 60492
+// ACE Spectator display (Changed with help from Claude Opus 5.6)
+#define SPECTATOR_DISPLAY_ID 60000
 #define TIMEOUT 10
 
 private _spectatorDisplay = findDisplay SPECTATOR_DISPLAY_ID;
