@@ -10,7 +10,7 @@
 		Also keeps the ACE fuel cargo, repair vehicle, rearm supply, cargo space and
 		loaded cargo (including spare wheels and tracks) the vehicle started with.
 		The variable name of the vehicle points to the new vehicle after respawn.
-		(ACE and variable name support written with Claude, Claude Opus 5.6)
+		(ACE, variable name and appearance support written with Claude, Claude Opus 5.6)
 
 	Parameters:
 		0 : OBJECT (REQUIRED)
@@ -32,6 +32,7 @@
 					(Default: true)
 		6 : BOOLEAN (OPTIONAL)
 				- Custom Paintjob. Saves the current paint on the vehicle and applies it on respawn. 
+				Includes custom textures, license plates and Global Mobilization markings.
 					(Default: true)
 	
 	Example:
@@ -76,10 +77,14 @@ if _savePaint then {
 private _aceSettings = createHashMap;
 [_vehicle, _aceSettings] spawn TCS_fnc_vehicleSaveAce;
 
+// Filled in by TCS_fnc_vehicleSaveAppearance once the markings are applied. (Claude Opus 5.6)
+private _appearance = createHashMap;
+if _savePaint then {[_vehicle, _appearance] spawn TCS_fnc_vehicleSaveAppearance};
+
 _vehicleData = [
 	_delay, _init, _loadout, vehicleVarName _vehicle, getPosASL _vehicle, 
 	getDir _vehicle, typeOf _vehicle, _inventory, _savePaint, _paint, _parts, 
-	_deleteWreck, _limitEnabled, _aceSettings
+	_deleteWreck, _limitEnabled, _aceSettings, _appearance
 ];
 
 if (isNil "VRMonitor") then {

@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Added
 * Vehicle Respawn
   - Vehicles using `TCS_fnc_vehicleRespawn` now keep their ACE fuel cargo, repair vehicle, rearm supply, cargo space and loaded cargo (including spare wheels and tracks) on respawn. (Written with Claude, Claude Opus 5.6)
+  - Vehicles using `TCS_fnc_vehicleRespawn` now keep custom textures, license plates and Global Mobilization markings on respawn. (Written with Claude, Claude Opus 5.6)
 
 ### Fixed
 * The variable name of a vehicle using `TCS_fnc_vehicleRespawn` now points to the new vehicle after respawn. (Written with Claude, Claude Opus 5.6)

@@ -7,7 +7,8 @@
 
 	Description:
 		Applies the ACE settings saved by TCS_fnc_vehicleSaveAce to a vehicle.
-		Must run in a scheduled environment, as it waits for the default ACE cargo.
+		Call it a moment after the vehicle was created, otherwise the default ACE
+		cargo is added on top of the saved cargo.
 
 	Parameters:
 		0 : OBJECT
@@ -49,10 +50,6 @@ if ("rearmSupply" in _aceSettings) then {
 };
 
 if ("cargoSpace" in _aceSettings) then {
-	// ACE adds the default spare wheels and tracks shortly after the vehicle is created.
-	sleep 1;
-	if (!alive _vehicle) exitWith {};
-
 	// isNil runs the code unscheduled, so players can't change the cargo halfway through.
 	isNil {
 		[_vehicle, _aceSettings get "cargoSpace"] call ace_cargo_fnc_setSpace;

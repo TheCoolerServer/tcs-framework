@@ -34,7 +34,8 @@ while {true} do {
 					"_parts",
 					"_deleteWreck",
 					"_limitEnabled",
-					"_aceSettings"
+					"_aceSettings",
+					"_appearance"
 				];
 				
 				_respawnCount = _vehicle getVariable ["VRRespawnCount", 0];
@@ -54,6 +55,10 @@ while {true} do {
 
 				if _loadout then {[_newVehicle, _inventory] call TCS_fnc_vehicleLoadout};
 				if _savePaint then {[_newVehicle, _paint, _parts] call BIS_fnc_initVehicle};
+
+				// ACE and Global Mobilization add their default cargo and markings shortly after creation. (Claude Opus 5.6)
+				sleep 1;
+				if _savePaint then {[_newVehicle, _appearance] call TCS_fnc_vehicleLoadAppearance}; // Added with Claude (Claude Opus 5.6)
 				[_newVehicle, _aceSettings] call TCS_fnc_vehicleLoadAce; // Added with Claude (Claude Opus 5.6)
 				
 				if _limitEnabled then {
